@@ -22,4 +22,4 @@ USER appuser
 
 EXPOSE 5000
 
-CMD ["sh", "-c", "python -c 'from app import initialize_database; initialize_database()' && python app.py"]
+CMD ["sh", "-c", "python -c 'from app import initialize_database; initialize_database()' && exec gunicorn --bind 0.0.0.0:5000 --workers 1 --access-logfile - --error-logfile - app:app"]
