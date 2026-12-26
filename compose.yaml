@@ -1,0 +1,17 @@
+
+services:
+  task-tracker:
+    build: .
+    container_name: task-tracker
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: "5000"
+      DB_PATH: /app/data/tasks.db
+    volumes:
+      - task-tracker-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  task-tracker-data:
+    external: true
