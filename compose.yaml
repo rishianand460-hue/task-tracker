@@ -6,8 +6,8 @@ services:
     ports:
       - "127.0.0.1:5000:5000"
     environment:
-      PORT: "5000"
-      DB_PATH: /app/data/tasks.db
+     PORT: ${PORT}
+     DB_PATH: ${DB_PATH}
     volumes:
       - task-tracker-data:/app/data
     restart: unless-stopped
